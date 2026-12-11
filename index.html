@@ -2,759 +2,353 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kho Mã Thưởng</title>
+<meta name="claude:search" content="Kho Mã Thưởng là ứng dụng tích điểm đổi mã thưởng với giao diện đen và xanh dương. Người dùng đăng nhập, làm nhiệm vụ vượt link, điểm danh mỗi ngày và đổi điểm lấy mã. Có bảng quản trị để cộng hoặc trừ điểm và thêm mã. Giống một trang loyalty rewards hoặc points wallet.">
 
+<meta name="theme-color" content="#06080C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  padding:20px 12px;
-  background:#080d1b;
-  color:#f4f6ff;
-  font-family:Arial,sans-serif
+:root{
+  --bg:#06080C; --panel:#0E1219; --panel-2:#141A24; --line:#1F2733;
+  --blue:#2F6BFF; --blue-l:#5C8DFF; --blue-d:#1B4AD1;
+  --text:#EEF2F8; --muted:#8A96A8; --ok:#34D399; --danger:#F87171;
+  --r-lg:18px; --r-md:12px;
+  color-scheme:dark;
 }
-
-main{max-width:780px;margin:auto}
-
-header,.row,.hero-top,.section-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px
-}
-
-header{margin-bottom:20px}
-
-h1{font-size:22px;margin:0}
-h2{font-size:17px;margin:0 0 12px}
-
-p{color:#9daac7;line-height:1.5}
-
-.subtitle,.muted{
-  color:#9daac7;
-  font-size:13px
-}
-
-.card{
-  padding:20px;
-  margin-bottom:15px;
-  border:1px solid #293650;
-  border-radius:18px;
-  background:#141d35
-}
-
+*{box-sizing:border-box;margin:0}
+body{font-family:'Be Vietnam Pro',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue-l);outline-offset:2px}
 .hidden{display:none!important}
+.wrap{max-width:600px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
 
-input,button{
-  width:100%;
-  padding:14px;
-  border:0;
-  border-radius:12px;
-  font:inherit
-}
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:rgba(6,8,12,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.top-in{max-width:600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--blue);display:grid;place-items:center;font-weight:800;font-size:16px}
+.badge{font-size:11px;font-weight:700;background:var(--blue);padding:2px 8px;border-radius:99px;margin-left:2px}
+.btn-out{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:6px 14px;font-size:14px;cursor:pointer}
+.btn-out:hover{color:var(--text);border-color:var(--muted)}
 
-input{
-  margin:8px 0 18px;
-  background:#0b1326;
-  border:1px solid #293650;
-  color:white
-}
+/* Auth */
+.auth{max-width:400px;margin:56px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 24px;position:relative;overflow:hidden}
+.auth::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--blue-d),var(--blue-l))}
+.auth h1{font-size:24px;line-height:1.25;margin-bottom:6px}
+.sub{color:var(--muted);font-size:15px;margin-bottom:22px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg);font-size:16px}
+.field input:focus,.field select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(47,107,255,.3)}
+.btn{display:block;width:100%;border:0;border-radius:var(--r-md);padding:13px 16px;font-weight:700;font-size:16px;cursor:pointer;transition:transform .08s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover:not(:disabled){background:var(--blue-l)}
+.btn-dark{background:var(--panel-2);border:1px solid var(--line);color:var(--text)}
+.btn-dark:hover:not(:disabled){border-color:var(--blue)}
+.btn-sm{width:auto;display:inline-block;padding:9px 16px;font-size:14px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+.err{color:var(--danger);font-size:14px;margin:-2px 0 12px}
 
-button{
-  background:linear-gradient(110deg,#8065ff,#387dff);
-  color:white;
-  font-weight:bold;
-  cursor:pointer
-}
+/* Tabs */
+.tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px;margin:18px 0 0}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);padding:9px;border-radius:99px;font-weight:600;font-size:14px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--blue);color:#fff}
 
-button:disabled{opacity:.5}
+/* Hero */
+.hero{margin-top:18px;border-radius:var(--r-lg);padding:24px 22px;background:radial-gradient(120% 140% at 100% 0%,rgba(47,107,255,.45),transparent 55%),var(--panel);border:1px solid var(--line)}
+.hero .hi{color:var(--muted);font-size:14px}
+.hero .hi b{color:var(--text)}
+.pts{display:flex;align-items:baseline;gap:8px;margin:6px 0 18px}
+.pts .num{font-size:58px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}
+.pts .unit{color:var(--blue-l);font-weight:600}
+.bar-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:7px}
+.track{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--blue-d),var(--blue-l));border-radius:99px;transition:width .5s;width:0}
 
-.secondary{background:#1b2744}
+/* Cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;margin-top:14px}
+.card h2{font-size:16px;font-weight:700}
+.card .desc{color:var(--muted);font-size:14px;margin:2px 0 14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.task{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.ico{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(47,107,255,.15);color:var(--blue-l);display:grid;place-items:center}
+.ico svg{width:22px;height:22px}
+.task b{display:block;font-size:16px}
+.task span.s{font-size:13px;color:var(--muted)}
+.task .reward{margin-left:auto;font-weight:800;color:var(--blue-l)}
+.steps{list-style:none;padding:0;counter-reset:s;margin-top:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:7px 0;font-size:15px;color:#CBD3DF}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:rgba(47,107,255,.18);color:var(--blue-l);font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.chip{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--panel-2);color:var(--muted);white-space:nowrap}
+.chip.ok{background:rgba(52,211,153,.14);color:var(--ok)}
+.chip.blue{background:rgba(47,107,255,.18);color:var(--blue-l)}
 
-.logout{
-  width:auto;
-  background:#202b45
-}
+/* Codes */
+.codes{list-style:none;padding:0;display:grid;gap:8px;margin-top:12px}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px dashed var(--blue);border-radius:var(--r-md);padding:10px 12px;background:rgba(47,107,255,.07)}
+.code code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.5px;word-break:break-all}
+.copy{flex:none;border:0;background:var(--blue);color:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:14px 0 4px}
 
-.auth-logo,.logo{font-size:28px}
+/* Log */
+.log{list-style:none;padding:0;margin-top:6px}
+.log li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.log li:last-child{border:0}
+.log .t{display:block;color:var(--muted);font-size:12px}
+.pos{color:var(--ok);font-weight:700;white-space:nowrap}
+.neg{color:var(--danger);font-weight:700;white-space:nowrap}
 
-.hero{
-  background:linear-gradient(120deg,#29235d,#12334c)
-}
+/* Admin */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
+.stat b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.utable{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.utable th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:6px 4px;border-bottom:1px solid var(--line)}
+.utable td{padding:10px 4px;border-bottom:1px solid var(--line)}
+.utable tr:last-child td{border:0}
+.utable td:last-child,.utable th:last-child{text-align:right}
+.scroll{overflow-x:auto}
+textarea{width:100%;min-height:90px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg);font:14px ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(47,107,255,.3)}
 
-.balance{
-  font-size:38px;
-  font-weight:bold;
-  margin:10px 0
-}
-
-.link-card{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:18px;
-  margin-bottom:15px;
-  border-radius:18px;
-  text-decoration:none;
-  color:white;
-  background:linear-gradient(110deg,#6d4aff,#27b8ed)
-}
-
-.link-title{
-  font-weight:bold;
-  font-size:17px
-}
-
-.link-desc{
-  font-size:12px;
-  color:#e2e8ff;
-  margin-top:5px
-}
-
-.link-text{flex:1}
-
-.grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px
-}
-
-.item{
-  padding:13px;
-  margin-top:9px;
-  border:1px solid #293650;
-  border-radius:12px;
-  overflow-wrap:anywhere
-}
-
-.item small{
-  display:block;
-  color:#9daac7;
-  margin-top:5px
-}
-
-.message{
-  font-size:13px;
-  margin-top:10px
-}
-
-.success{color:#42dfa1}
-.error{color:#ff8797}
-.count{color:#42dfa1}
-
-@media(max-width:560px){
-  .grid{grid-template-columns:1fr}
-  .card{padding:16px}
-  h1{font-size:19px}
-}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--blue);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-
 <body>
-<main>
 
-<header>
-  <div class="row">
-    <div class="logo">🎁</div>
-    <div>
-      <h1>Kho Mã Thưởng</h1>
-      <div class="subtitle">Tích điểm • Đổi quà • Nhận thưởng</div>
-    </div>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="logo">K</span>Kho Mã Thưởng<span class="badge hidden" id="adminBadge">ADMIN</span></div>
+    <button class="btn-out hidden" id="logout">Thoát</button>
   </div>
-
-  <button id="logoutBtn" class="logout hidden">Thoát</button>
 </header>
 
-<section id="authSection" class="card">
-  <div style="text-align:center;margin-bottom:25px">
-    <div class="auth-logo">🎁</div>
-    <h2>Chào mừng trở lại!</h2>
-    <p>Đăng nhập để tiếp tục hành trình săn thưởng.</p>
-  </div>
+<main class="wrap">
 
-  <label>Tên tài khoản</label>
-  <input id="username" autocomplete="username"
-         placeholder="Nhập tên tài khoản">
+  <!-- ĐĂNG NHẬP -->
+  <section class="auth" id="authView">
+    <h1 id="authTitle">Chào mừng trở lại</h1>
+    <p class="sub" id="authSub">Đăng nhập để tiếp tục tích điểm và đổi mã thưởng.</p>
+    <div class="field"><label for="user">Tên tài khoản</label><input id="user" autocomplete="username" autocapitalize="none" maxlength="24"></div>
+    <div class="field"><label for="pass">Mật khẩu</label><input id="pass" type="password" autocomplete="current-password" maxlength="64"></div>
+    <p class="err" id="authErr" role="alert"></p>
+    <button class="btn btn-blue" id="authBtn">Đăng nhập</button>
+    <button class="btn btn-dark" id="authSwitch" style="margin-top:10px">Tạo tài khoản mới</button>
+    <p class="note" id="authNote">Tài khoản mới nhận ngay 100 điểm thưởng.</p>
+  </section>
 
-  <label>Mật khẩu</label>
-  <input id="password" type="password"
-         autocomplete="current-password"
-         placeholder="Nhập mật khẩu">
+  <div id="appView" class="hidden">
+    <nav class="tabs hidden" id="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="home" aria-selected="true">Trang chủ</button>
+      <button class="tab" role="tab" data-tab="admin" aria-selected="false">Quản trị</button>
+    </nav>
 
-  <div class="grid">
-    <button id="loginBtn">Đăng nhập</button>
-    <button id="registerBtn" class="secondary">Tạo tài khoản</button>
-  </div>
+    <!-- TRANG CHỦ -->
+    <div id="homeTab">
+      <section class="hero">
+        <p class="hi">Xin chào, <b id="name"></b></p>
+        <div class="pts"><span class="num" id="pts">0</span><span class="unit">điểm</span></div>
+        <div class="bar-top"><span id="barText"></span><span id="costText"></span></div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+      </section>
 
-  <div id="authMessage" class="message"></div>
+      <section class="card">
+        <div class="task">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+          <div><b>Vượt link nhận điểm</b><span class="s">Hoàn thành nhiệm vụ trên Link4m</span></div>
+          <div class="reward" id="linkReward">+50</div>
+        </div>
+        <button class="btn btn-blue" id="linkBtn">Bắt đầu nhiệm vụ</button>
+        <p class="note" id="linkNote" style="text-align:left">Sau khi hoàn thành, quay lại trang này để nhận điểm.</p>
+      </section>
 
-  <p class="muted">Tạo tài khoản mới để nhận ngay 100 điểm thưởng.</p>
-</section>
+      <section class="card">
+        <h2>Cách nhận điểm</h2>
+        <ol class="steps">
+          <li>Bấm “Bắt đầu nhiệm vụ”.</li>
+          <li>Hoàn thành các bước trên Link4m.</li>
+          <li>Quay lại Kho Mã Thưởng.</li>
+          <li>Nhận điểm tự động.</li>
+        </ol>
+      </section>
 
-<section id="appSection" class="hidden">
+      <section class="card">
+        <div class="row">
+          <div><h2>Điểm danh mỗi ngày</h2><p class="desc" style="margin:2px 0 0" id="ciDesc"></p></div>
+          <span class="chip" id="ciChip">Chưa điểm danh</span>
+        </div>
+        <button class="btn btn-dark" id="ciBtn" style="margin-top:14px">Điểm danh hôm nay</button>
+      </section>
 
-  <section class="card hero">
-    <div class="hero-top">
-      <div>
-        <div class="muted">Xin chào,</div>
-        <strong id="welcomeName"></strong>
+      <section class="card">
+        <h2>Đổi mã thưởng</h2>
+        <p class="desc" id="redeemDesc"></p>
+        <button class="btn btn-blue" id="redeemBtn">Đổi mã ngay</button>
+      </section>
+
+      <section class="card">
+        <div class="row"><h2>Kho lưu trữ mã</h2><span class="chip blue" id="codeCount">0 mã</span></div>
+        <ul class="codes" id="codes"></ul>
+        <p class="empty" id="codesEmpty">Bạn chưa có mã nào. Tích đủ điểm để đổi mã đầu tiên.</p>
+      </section>
+
+      <section class="card">
+        <h2>Lịch sử hoạt động</h2>
+        <ul class="log" id="log"></ul>
+        <p class="empty" id="logEmpty">Chưa có hoạt động nào.</p>
+      </section>
+    </div>
+
+    <!-- QUẢN TRỊ -->
+    <div id="adminTab" class="hidden">
+      <div class="stats">
+        <div class="stat"><b id="sUsers">0</b><span>Thành viên</span></div>
+        <div class="stat"><b id="sPoints">0</b><span>Tổng điểm</span></div>
+        <div class="stat"><b id="sPool">0</b><span>Mã còn lại</span></div>
       </div>
-      <span>✦ Thành viên</span>
+
+      <section class="card">
+        <h2>Cộng / trừ điểm</h2>
+        <p class="desc">Nhập số dương để cộng, số âm để trừ.</p>
+        <div class="grid2">
+          <div class="field"><label for="aUser">Tài khoản</label><input id="aUser" autocapitalize="none" placeholder="vd: nguyenvan"></div>
+          <div class="field"><label for="aAmt">Số điểm</label><input id="aAmt" type="number" inputmode="numeric" placeholder="vd: 100"></div>
+        </div>
+        <div class="field"><label for="aNote">Ghi chú (không bắt buộc)</label><input id="aNote" maxlength="60" placeholder="vd: Thưởng sự kiện"></div>
+        <button class="btn btn-blue" id="aGrant">Xác nhận</button>
+      </section>
+
+      <section class="card">
+        <h2>Thêm mã thưởng vào kho</h2>
+        <p class="desc">Mỗi dòng một mã.</p>
+        <textarea id="aCodes" placeholder="MA-0001&#10;MA-0002"></textarea>
+        <button class="btn btn-dark" id="aAddCodes" style="margin-top:10px">Thêm mã</button>
+      </section>
+
+      <section class="card">
+        <h2>Danh sách thành viên</h2>
+        <div class="scroll"><table class="utable"><thead><tr><th>Tài khoản</th><th>Mã</th><th>Điểm</th></tr></thead><tbody id="uBody"></tbody></table></div>
+      </section>
     </div>
-
-    <div class="muted" style="margin-top:25px">Điểm thưởng</div>
-    <div class="balance">
-      <span id="balance">0</span> điểm
-    </div>
-  </section>
-
-  <a class="link-card"
-     id="linkCard"
-     href="https://link4m.net/T6MnjCc"
-     target="_blank"
-     rel="noopener noreferrer">
-
-    <span>🔗</span>
-
-    <span class="link-text">
-      <div class="link-title">Vượt link nhận điểm thưởng</div>
-      <div class="link-desc">
-        Hoàn thành nhiệm vụ để nhận 50 điểm thưởng
-      </div>
-    </span>
-
-    <span>›</span>
-  </a>
-
-  <section class="card">
-    <h2>📌 Hướng dẫn nhận điểm</h2>
-
-    <p>1. Bấm nút vượt link.</p>
-    <p>2. Hoàn thành nhiệm vụ trên Link4m.</p>
-    <p>3. Quay về trang Kho Mã Thưởng.</p>
-    <p>4. Nhận 50 điểm thưởng tự động.</p>
-
-    <div id="linkMessage" class="message"></div>
-  </section>
-
-  <section class="grid">
-
-    <div class="card">
-      <h2>📅 Điểm danh mỗi ngày</h2>
-      <p>Nhận 10 điểm thưởng mỗi ngày.</p>
-
-      <button id="checkinBtn">Điểm danh hôm nay</button>
-      <div id="checkinMessage" class="message"></div>
-    </div>
-
-    <div class="card">
-      <h2>🎟️ Đổi mã thưởng</h2>
-      <p>Giá đổi: 200 điểm</p>
-
-      <button id="redeemBtn">Đổi mã ngay</button>
-      <div id="redeemMessage" class="message"></div>
-    </div>
-
-  </section>
-
-  <section class="card">
-    <div class="section-head">
-      <h2>📦 Kho lưu trữ mã</h2>
-      <span class="count">
-        Còn <span id="stockCount">0</span> mã
-      </span>
-    </div>
-
-    <div id="stockList"></div>
-  </section>
-
-  <section class="card">
-    <h2>🧾 Lịch sử hoạt động</h2>
-    <div id="historyList"></div>
-  </section>
-
-</section>
+  </div>
 </main>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const STARTING_POINTS = 100;
-const CHECKIN_REWARD = 10;
-const LINK_REWARD = 50;
-const REDEEM_COST = 200;
-
-const MAIN_URL =
-  "https://baoquoc264211-ship-it.github.io/link-ngon/";
-
-const INTERMEDIATE_URL =
-  "https://baoquoc264211-ship-it.github.io/vuotlinknhancode/";
-
-const KEYS = {
-  users: "reward_demo_users_v1",
-  stock: "reward_demo_stock_v1",
-  current: "reward_demo_current_user_v1",
-  pending: "reward_demo_pending_link_user_v1",
-  claimed: "reward_demo_claimed_link_v1"
+/* ============ CẤU HÌNH ============ */
+const CONFIG = {
+  LINK_URL: 'https://link4m.net/T6MnjCc',
+  SIGNUP_BONUS: 100, LINK_REWARD: 50, CHECKIN_REWARD: 10, REDEEM_COST: 200,
+  MIN_TASK_SECONDS: 15,
+  // Tài khoản quản trị. Mật khẩu mặc định: admin123  (HÃY ĐỔI: dán SHA-256 của mật khẩu mới vào ADMIN_HASH)
+  ADMIN_USER: 'admin',
+  ADMIN_HASH: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9',
+  DEFAULT_CODES: ['THUONG-A1B2','THUONG-C3D4','THUONG-E5F6']
 };
 
-/* Toàn bộ mã thưởng trong kho */
-const DEFAULT_CODES = [
-  "1.UX886bd9b0ebda14",
-  "2.LX70c0fd08939394",
-  "3.LX77ad2defa7f0d4",
-  "4.LX776d5e2873c944",
-  "5.LX70c0fd08939394"
-];
+/* ============ LƯU TRỮ ============ */
+const KEY='khomathuong_v3';
+let db={users:{},session:null,pool:[...CONFIG.DEFAULT_CODES]};
+try{const s=localStorage.getItem(KEY); if(s) db=Object.assign(db,JSON.parse(s));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const $=id=>document.getElementById(id);
+const me=()=>db.users[db.session];
+const isAdmin=()=>db.session===CONFIG.ADMIN_USER;
+const today=()=>new Date().toISOString().slice(0,10);
+const fmtTime=ts=>new Date(ts).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const newUser=(pass,points=0)=>({pass,points,log:[],codes:[],lastCheckin:'',pending:0});
 
-const $ = id => document.getElementById(id);
+// Tạo sẵn tài khoản admin
+if(!db.users[CONFIG.ADMIN_USER]||db.users[CONFIG.ADMIN_USER].pass!==CONFIG.ADMIN_HASH){
+  db.users[CONFIG.ADMIN_USER]=Object.assign(db.users[CONFIG.ADMIN_USER]||newUser(CONFIG.ADMIN_HASH),{pass:CONFIG.ADMIN_HASH});
+  save();
+}
 
-function readJSON(key, fallback) {
-  try {
-    const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : fallback;
-  } catch {
-    return fallback;
+async function hash(s){
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+function addPointsTo(u,n,label){u.points+=n;u.log.unshift({t:Date.now(),label,n});u.log=u.log.slice(0,50);save();render()}
+const addPoints=(n,l)=>addPointsTo(me(),n,l);
+
+/* ============ ĐĂNG NHẬP ============ */
+let mode='login';
+function setMode(m){
+  mode=m;$('authErr').textContent='';const r=m==='register';
+  $('authTitle').textContent=r?'Tạo tài khoản mới':'Chào mừng trở lại';
+  $('authSub').textContent=r?'Chỉ mất vài giây để bắt đầu tích điểm.':'Đăng nhập để tiếp tục tích điểm và đổi mã thưởng.';
+  $('authBtn').textContent=r?'Tạo tài khoản':'Đăng nhập';
+  $('authSwitch').textContent=r?'Tôi đã có tài khoản':'Tạo tài khoản mới';
+  $('authNote').classList.toggle('hidden',!r);
+}
+$('authSwitch').onclick=()=>setMode(mode==='login'?'register':'login');
+$('authBtn').onclick=async()=>{
+  const name=$('user').value.trim().toLowerCase(),pw=$('pass').value,err=m=>$('authErr').textContent=m;
+  if(!/^[a-z0-9_.]{3,24}$/.test(name))return err('Tên tài khoản gồm 3–24 ký tự: chữ thường, số, dấu . hoặc _');
+  if(pw.length<6)return err('Mật khẩu cần có ít nhất 6 ký tự.');
+  const h=await hash(pw);
+  if(mode==='register'){
+    if(db.users[name]||name===CONFIG.ADMIN_USER)return err('Tên tài khoản đã tồn tại. Hãy chọn tên khác.');
+    db.users[name]=newUser(h);db.session=name;save();
+    addPoints(CONFIG.SIGNUP_BONUS,'Thưởng tạo tài khoản');
+    toast('Chào mừng! Bạn nhận được '+CONFIG.SIGNUP_BONUS+' điểm.');
+  }else{
+    const u=db.users[name];
+    if(!u||u.pass!==h)return err('Sai tên tài khoản hoặc mật khẩu.');
+    db.session=name;save();
   }
+  $('pass').value='';showTab('home');render();checkPendingTask();
+};
+$('logout').onclick=()=>{db.session=null;save();render()};
+[$('user'),$('pass')].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')$('authBtn').click()}));
+
+/* ============ NHIỆM VỤ / ĐIỂM DANH / ĐỔI MÃ ============ */
+$('linkBtn').onclick=()=>{
+  me().pending=Date.now();save();
+  window.open(CONFIG.LINK_URL,'_blank','noopener');
+  $('linkNote').textContent='Đang chờ bạn hoàn thành nhiệm vụ. Hãy quay lại trang này sau khi xong.';
+};
+function checkPendingTask(){
+  const u=me();if(!u||!u.pending)return;
+  if((Date.now()-u.pending)/1000<CONFIG.MIN_TASK_SECONDS){toast('Hãy hoàn thành nhiệm vụ trước khi quay lại.');return}
+  u.pending=0;addPoints(CONFIG.LINK_REWARD,'Hoàn thành nhiệm vụ vượt link');
+  toast('+'+CONFIG.LINK_REWARD+' điểm đã được cộng.');
+  $('linkNote').textContent='Sau khi hoàn thành, quay lại trang này để nhận điểm.';
 }
-
-function saveJSON(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
-}
-
-function getUsers() {
-  return readJSON(KEYS.users, {});
-}
-
-/*
-  Lấy kho mã thưởng.
-
-  Nếu kho đã có dữ liệu thì giữ nguyên trạng thái
-  mã đã đổi và chỉ bổ sung những mã còn thiếu.
-
-  Mã số 2 và mã số 5 giống nhau theo danh sách
-  người dùng cung cấp nên vẫn giữ cả hai.
-*/
-function getStock() {
-  let stock = readJSON(KEYS.stock, null);
-
-  if (!Array.isArray(stock)) {
-    stock = [];
-  }
-
-  DEFAULT_CODES.forEach((code, index) => {
-    const id = index + 1;
-
-    const existing = stock.find(item => item.id === id);
-
-    if (!existing) {
-      stock.push({
-        id,
-        code,
-        used: false
-      });
-    } else {
-      existing.code = code;
-
-      if (typeof existing.used !== "boolean") {
-        existing.used = false;
-      }
-    }
-  });
-
-  saveJSON(KEYS.stock, stock);
-
-  return stock;
-}
-
-function currentUsername() {
-  return localStorage.getItem(KEYS.current);
-}
-
-function getCurrentUser() {
-  const username = currentUsername();
-  return username ? getUsers()[username] || null : null;
-}
-
-function saveUser(username, user) {
-  const users = getUsers();
-  users[username] = user;
-  saveJSON(KEYS.users, users);
-}
-
-function addHistory(user, text) {
-  user.history = Array.isArray(user.history)
-    ? user.history
-    : [];
-
-  user.history.unshift({
-    text,
-    time: new Date().toLocaleString("vi-VN")
-  });
-
-  user.history = user.history.slice(0, 50);
-}
-
-function message(id, text, type = "") {
-  $(id).textContent = text;
-  $(id).className = "message " + type;
-}
-
-function showApp() {
-  const username = currentUsername();
-  const user = getCurrentUser();
-
-  if (!username || !user) {
-    $("authSection").classList.remove("hidden");
-    $("appSection").classList.add("hidden");
-    $("logoutBtn").classList.add("hidden");
-    return;
-  }
-
-  $("authSection").classList.add("hidden");
-  $("appSection").classList.remove("hidden");
-  $("logoutBtn").classList.remove("hidden");
-
-  $("welcomeName").textContent = username;
-  $("balance").textContent = user.points || 0;
-
-  renderStock();
-  renderHistory();
-}
-
-/* Tạo tài khoản */
-function register() {
-  const username = $("username").value.trim();
-  const password = $("password").value;
-
-  if (username.length < 3) {
-    message(
-      "authMessage",
-      "Tên tài khoản cần ít nhất 3 ký tự.",
-      "error"
-    );
-    return;
-  }
-
-  if (password.length < 4) {
-    message(
-      "authMessage",
-      "Mật khẩu cần ít nhất 4 ký tự.",
-      "error"
-    );
-    return;
-  }
-
-  const users = getUsers();
-
-  if (users[username]) {
-    message(
-      "authMessage",
-      "Tài khoản đã tồn tại.",
-      "error"
-    );
-    return;
-  }
-
-  users[username] = {
-    password,
-    points: STARTING_POINTS,
-    lastCheckin: "",
-    history: [{
-      text: "Tạo tài khoản: +" + STARTING_POINTS + " điểm",
-      time: new Date().toLocaleString("vi-VN")
-    }]
-  };
-
-  saveJSON(KEYS.users, users);
-
-  localStorage.setItem(KEYS.current, username);
-
-  $("password").value = "";
-
-  showApp();
-}
-
-/* Đăng nhập */
-function login() {
-  const username = $("username").value.trim();
-  const password = $("password").value;
-
-  const user = getUsers()[username];
-
-  if (!user || user.password !== password) {
-    message(
-      "authMessage",
-      "Tên tài khoản hoặc mật khẩu không đúng.",
-      "error"
-    );
-    return;
-  }
-
-  localStorage.setItem(KEYS.current, username);
-
-  $("password").value = "";
-
-  showApp();
-}
-
-/* Đăng xuất */
-function logout() {
-  localStorage.removeItem(KEYS.current);
-  showApp();
-}
-
-/* Điểm danh mỗi ngày */
-function checkin() {
-  const username = currentUsername();
-  const user = getCurrentUser();
-
-  if (!username || !user) return;
-
-  const today = new Date().toLocaleDateString("en-CA");
-
-  if (user.lastCheckin === today) {
-    message(
-      "checkinMessage",
-      "Bạn đã điểm danh hôm nay rồi.",
-      "error"
-    );
-    return;
-  }
-
-  user.lastCheckin = today;
-  user.points = (user.points || 0) + CHECKIN_REWARD;
-
-  addHistory(
-    user,
-    "Điểm danh: +" + CHECKIN_REWARD + " điểm"
-  );
-
-  saveUser(username, user);
-
-  message(
-    "checkinMessage",
-    "Bạn nhận được 10 điểm thưởng!",
-    "success"
-  );
-
-  showApp();
-}
-
-/* Đổi mã thưởng */
-function redeemCode() {
-  const username = currentUsername();
-  const user = getCurrentUser();
-
-  if (!username || !user) return;
-
-  if ((user.points || 0) < REDEEM_COST) {
-    message(
-      "redeemMessage",
-      "Bạn cần đủ 200 điểm mới đổi được mã.",
-      "error"
-    );
-    return;
-  }
-
-  const stock = getStock();
-  const item = stock.find(code => !code.used);
-
-  if (!item) {
-    message(
-      "redeemMessage",
-      "Kho đã hết mã thưởng.",
-      "error"
-    );
-    return;
-  }
-
-  item.used = true;
-  user.points -= REDEEM_COST;
-
-  addHistory(
-    user,
-    "Đổi mã thành công: " + item.code
-  );
-
-  saveJSON(KEYS.stock, stock);
-  saveUser(username, user);
-
-  message(
-    "redeemMessage",
-    "Mã của bạn: " + item.code,
-    "success"
-  );
-
-  showApp();
-}
-
-/* Hiển thị kho mã */
-function renderStock() {
-  const stock = getStock().filter(item => !item.used);
-
-  $("stockCount").textContent = stock.length;
-  $("stockList").innerHTML = "";
-
-  if (!stock.length) {
-    $("stockList").textContent = "Kho hiện đã hết mã.";
-    return;
-  }
-
-  stock.forEach((item, index) => {
-    const div = document.createElement("div");
-    div.className = "item";
-
-    div.textContent = "Mã thưởng #" + (index + 1);
-
-    const small = document.createElement("small");
-    small.textContent = "Đang có sẵn trong kho";
-
-    div.appendChild(small);
-
-    $("stockList").appendChild(div);
-  });
-}
-
-/* Hiển thị lịch sử */
-function renderHistory() {
-  const user = getCurrentUser();
-
-  const history = user && Array.isArray(user.history)
-    ? user.history
-    : [];
-
-  $("historyList").innerHTML = "";
-
-  if (!history.length) {
-    $("historyList").textContent = "Chưa có hoạt động nào.";
-    return;
-  }
-
-  history.forEach(entry => {
-    const div = document.createElement("div");
-    div.className = "item";
-
-    div.textContent = entry.text;
-
-    const small = document.createElement("small");
-    small.textContent = entry.time;
-
-    div.appendChild(small);
-
-    $("historyList").appendChild(div);
-  });
-}
-
-/* Bắt đầu nhiệm vụ Link4m */
-$("linkCard").addEventListener("click", function(event) {
-  const username = currentUsername();
-  const user = getCurrentUser();
-
-  if (!username || !user) {
-    event.preventDefault();
-
-    alert("Vui lòng đăng nhập trước khi vượt link!");
-
-    return;
-  }
-
-  const taskId = crypto.randomUUID
-    ? crypto.randomUUID()
-    : Date.now().toString() +
-      Math.random().toString(36).slice(2);
-
-  localStorage.setItem(
-    KEYS.pending,
-    JSON.stringify({
-      username,
-      taskId,
-      createdAt: Date.now()
-    })
-  );
-
-  localStorage.removeItem(KEYS.claimed);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkPendingTask()});
+$('ciBtn').onclick=()=>{
+  const u=me();if(u.lastCheckin===today())return;
+  u.lastCheckin=today();addPoints(CONFIG.CHECKIN_REWARD,'Điểm danh hằng ngày');
+  toast('Điểm danh thành công, +'+CONFIG.CHECKIN_REWARD+' điểm.');
+};
+$('redeemBtn').onclick=()=>{
+  const u=me();
+  if(u.points<CONFIG.REDEEM_COST)return toast('Bạn cần thêm '+(CONFIG.REDEEM_COST-u.points)+' điểm để đổi mã.');
+  const code=db.pool.shift();
+  if(!code)return toast('Kho mã đã hết. Vui lòng quay lại sau.');
+  u.codes.unshift({code,t:Date.now()});
+  addPoints(-CONFIG.REDEEM_COST,'Đổi mã thưởng');toast('Đổi mã thành công.');
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  (navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy):Promise.reject())
+    .then(()=>toast('Đã sao chép mã.')).catch(()=>toast('Không thể sao chép. Hãy sao chép thủ công.'));
 });
 
-/* Nhận thưởng khi quay về từ trang trung gian */
-function claimLinkReward() {
-  const params = new URLSearchParams(location.search);
-  const taskId = params.get("task");
-
-  if (params.get("reward") !== "1" || !taskId) return;
-
-  const pending = readJSON(KEYS.pending, null);
-  const username = currentUsername();
-  const user = getCurrentUser();
-
-  history.replaceState(null, "", location.pathname);
-
-  if (
-    !pending ||
-    !username ||
-    !user ||
-    pending.username !== username ||
-    pending.taskId !== taskId
-  ) {
-    message(
-      "linkMessage",
-      "Không tìm thấy nhiệm vụ hợp lệ để nhận thưởng.",
-      "error"
-    );
-    return;
-  }
-
-  const claimed = readJSON(KEYS.claimed, []);
-
-  if (claimed.includes(taskId)) {
-    message(
-      "linkMessage",
-      "Nhiệm vụ này đã nhận thưởng rồi.",
-      "error"
-    );
-    return;
-  }
-
-  user.points = (user.points || 0) + LINK_REWARD;
-
-  addHistory(
-    user,
-    "Vượt link thành công: +" +
-    LINK_REWARD +
-    " điểm thưởng"
-  );
-
-  saveUser(username, user);
-
-  saveJSON(
-    KEYS.claimed,
-    [...claimed, taskId]
-  );
-
-  localStorage.removeItem(KEYS.pending);
-
-  showApp();
-
-  message(
-    "linkMessage",
-    "Chúc mừng! Bạn đã nhận 50 điểm thưởng.",
-    "success"
-  );
-
-  alert("Chúc mừng! Bạn đã nhận được 50 điểm thưởng!");
-}
-
-/* Gắn sự kiện */
-$("registerBtn").addEventListener("click", register);
-$("loginBtn").addEventListener("click", login);
-$("logoutBtn").addEventListener("click", logout);
-$("checkinBtn").addEventListener("click", checkin);
-$("redeemBtn").addEventListener("click", redeemCode);
-
-/* Khởi chạy */
-showApp();
-claimLinkReward();
-</script>
-
-</body>
-</html>
+/* ============ QUẢN TRỊ ============ */
+$('aGrant').onclick=()=>{
+  if(!isAdmin())return;
+  const name=$('aUser').value.trim().toLowerCase(),amt=parseInt($('aAmt').value,10),note=$('aNote').value.trim();
+  const u=db.user
