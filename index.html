@@ -275,10 +275,28 @@ if(!db.users[CONFIG.ADMIN_USER]||db.users[CONFIG.ADMIN_USER].pass!==CONFIG.ADMIN
   save();
 }
 
-async function hash(s){
-  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
-  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+function sha256(str){
+  const m=unescape(encodeURIComponent(str));const K=[],H=[];let p=2,n=0;
+  const isP=x=>{for(let i=2;i*i<=x;i++)if(x%i===0)return false;return true};
+  while(n<64){if(isP(p)){if(n<8)H[n]=(Math.pow(p,.5)%1)*4294967296|0;K[n++]=(Math.pow(p,1/3)%1)*4294967296|0}p++}
+  const w=[];let l=m.length*8;let t=m+'\x80';while(t.length%64-56)t+='\0';
+  for(let i=0;i<t.length;i++){w[i>>2]|=t.charCodeAt(i)<<(24-(i%4)*8)}
+  w[w.length]=(l/4294967296)|0;w[w.length]=l|0;
+  const rr=(v,a)=>(v>>>a)|(v<<(32-a));let h=H.slice(0);
+  for(let j=0;j<w.length;){
+    const x=w.slice(j,j+=16),o=h.slice(0);
+    for(let i=0;i<64;i++){
+      if(i>=16){const a=x[i-15],b=x[i-2];x[i]=(x[i-16]+(rr(a,7)^rr(a,18)^(a>>>3))+x[i-7]+(rr(b,17)^rr(b,19)^(b>>>10)))|0}
+      const e=h[4],a=h[0];
+      const t1=(h[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&h[5])^(~e&h[6]))+K[i]+x[i])|0;
+      const t2=((rr(a,2)^rr(a,13)^rr(a,22))+((a&h[1])^(a&h[2])^(h[1]&h[2])))|0;
+      h=[(t1+t2)|0,a,h[1],h[2],(h[3]+t1)|0,e,h[5],h[6]];
+    }
+    for(let i=0;i<8;i++)h[i]=(h[i]+o[i])|0;
+  }
+  return h.map(v=>('00000000'+(v>>>0).toString(16)).slice(-8)).join('');
 }
+async function hash(s){return sha256(s)}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
 function addPointsTo(u,n,label){u.points+=n;u.log.unshift({t:Date.now(),label,n});u.log=u.log.slice(0,50);save();render()}
 const addPoints=(n,l)=>addPointsTo(me(),n,l);
@@ -294,7 +312,8 @@ function setMode(m){
   $('authNote').classList.toggle('hidden',!r);
 }
 $('authSwitch').onclick=()=>setMode(mode==='login'?'register':'login');
-$('authBtn').onclick=async()=>{
+$('authBtn').onclick=async()=>{try{await doAuth()}catch(e){$('authErr').textContent='Có lỗi xảy ra: '+e.message}};
+async function doAuth(){
   const name=$('user').value.trim().toLowerCase(),pw=$('pass').value,err=m=>$('authErr').textContent=m;
   if(!/^[a-z0-9_.]{3,24}$/.test(name))return err('Tên tài khoản gồm 3–24 ký tự: chữ thường, số, dấu . hoặc _');
   if(pw.length<6)return err('Mật khẩu cần có ít nhất 6 ký tự.');
@@ -310,7 +329,7 @@ $('authBtn').onclick=async()=>{
     db.session=name;save();
   }
   $('pass').value='';showTab('home');render();checkPendingTask();
-};
+}
 $('logout').onclick=()=>{db.session=null;save();render()};
 [$('user'),$('pass')].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')$('authBtn').click()}));
 
@@ -328,27 +347,4 @@ function checkPendingTask(){
   $('linkNote').textContent='Sau khi hoàn thành, quay lại trang này để nhận điểm.';
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkPendingTask()});
-$('ciBtn').onclick=()=>{
-  const u=me();if(u.lastCheckin===today())return;
-  u.lastCheckin=today();addPoints(CONFIG.CHECKIN_REWARD,'Điểm danh hằng ngày');
-  toast('Điểm danh thành công, +'+CONFIG.CHECKIN_REWARD+' điểm.');
-};
-$('redeemBtn').onclick=()=>{
-  const u=me();
-  if(u.points<CONFIG.REDEEM_COST)return toast('Bạn cần thêm '+(CONFIG.REDEEM_COST-u.points)+' điểm để đổi mã.');
-  const code=db.pool.shift();
-  if(!code)return toast('Kho mã đã hết. Vui lòng quay lại sau.');
-  u.codes.unshift({code,t:Date.now()});
-  addPoints(-CONFIG.REDEEM_COST,'Đổi mã thưởng');toast('Đổi mã thành công.');
-};
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-copy]');if(!b)return;
-  (navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy):Promise.reject())
-    .then(()=>toast('Đã sao chép mã.')).catch(()=>toast('Không thể sao chép. Hãy sao chép thủ công.'));
-});
-
-/* ============ QUẢN TRỊ ============ */
-$('aGrant').onclick=()=>{
-  if(!isAdmin())return;
-  const name=$('aUser').value.trim().toLowerCase(),amt=parseInt($('aAmt').value,10),note=$('aNote').value.trim();
-  const u=db.user
+$('ciBtn').onclic
